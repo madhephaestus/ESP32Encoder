@@ -18,7 +18,11 @@
 // Not all esp32 chips support the pcnt (notably the esp32c3 does not)
 #include "esp_log.h"
 #if ESP32ENCODER_USE_NEW_PCNT
+#if __has_include(<esp_rom_gpio.h>)
+#include <esp_rom_gpio.h>
+#else
 #include <rom/gpio.h>
+#endif
 #else
 #include <soc/pcnt_struct.h>
 #include "esp_ipc.h"
